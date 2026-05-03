@@ -1,0 +1,13 @@
+﻿version: "3.9"
+
+services:
+    web:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        container_name: cartouche_web
+        restart: unless-stopped
+        ports:
+            - "1002:80"
+        env_file:
+            - WEB/.env
